@@ -1,49 +1,113 @@
-# Olá, eu sou a Mellissa! 👋
+# 📓 Planner Digital
 
-🎓 Estudante do último ano de Engenharia de Software
-🐍 Atualmente aprendendo e me desenvolvendo como programadora **Python + IA**
-☁️ Boa experiência em **Cloud Computing** (Azure e AWS)
+Planner digital interativo feito com **Next.js (App Router)**, **Tailwind CSS** e **Lucide React**, com visual editorial em tons de creme e terracota (modo claro e escuro). Funciona sem conta, salvando tudo no navegador, e, ao entrar com uma conta, sincroniza os dados na nuvem com **Supabase**. Pronto para deploy na **Vercel**.
 
----
+## ✨ Funcionalidades
 
-### 💼 Experiência
+### Conta e sincronização
+- Login com **link mágico por e-mail** (Gmail, iCloud, Outlook e outros), **Google** e **Microsoft**.
+- Dados salvos na conta (uma linha por usuário, protegida por Row Level Security) e acessíveis em qualquer aparelho.
+- Na primeira entrada, os dados locais sobem para a conta. Ao sair, o navegador é limpo para não misturar dados entre pessoas.
+- Sem conta, o planner continua funcionando 100% no `localStorage`.
+- Exportar e Importar JSON (backup). O Importar também reconhece o formato de backups de versões anteriores do planner.
 
-**Analista de Suporte Técnico — Locaweb**
-- Suporte a produtos de Email: análise de bounces, configuração em Outlook/Gmail/Thunderbird/Mail, zona de DNS (MX, TXT, DMARC)
-- Suporte a Hospedagem e Revenda: Plesk, cPanel, Let's Encrypt/AutoSSL, MySQL, backup/restore de FTP e banco de dados
-- Suporte a Cloud e Servidores Dedicados: análise de infraestrutura IaaS (Cloud Server Pro, VPS, servidores físicos), SSL, Service Now, SQL Server, Grafana, ILO/IDRAC
-- Ambientes Linux (Apache, Nginx) e Windows Server (RDP, IIS)
+### Índice Central
+- Data do dia, botão de nova tarefa e **Foco do Ano**: tags de foco e **objetivos** em cards, cada um com **tag, data limite** (com aviso "faltam Nd" ou "atrasado") e barra de progresso.
+- Resumo do dia (tarefas, hábitos e sono), aniversariantes do mês e atalhos rápidos.
 
-**Estagiária — Arquitetura Empresarial**
-- Estudos e criação de POCs com serviços Azure (VM, Virtual Network, WebApp, Data Factory, Azure OpenAI)
-- Desenvolvimento de POCs com .NET, Java, React, SQL e PostgreSQL
-- Construção de KPIs em Power BI e Excel para validação de padrões arquiteturais
-- Criação e apresentação de workshops internos sobre IA Generativa e Prompt Engineering
-- Apoio em projetos de RPA
+### Planejamento
+- **Anual:** 12 mini-calendários com feriados nacionais fixos, viagens, marcos e prazos.
+- **Mensal:** foco do mês, grade ampla, prazos/marcos e aniversariantes.
+- **Semanal:** prioridades da semana, colunas de segunda a domingo e Balanço/Revisão de Domingo.
+- **Diária:** grade horária das 06h às 23h.
+- Toda tarefa (título, data, período/horário, categoria) aparece automaticamente nas visões Semanal e Diária, com check e comentário.
+- **Sincronizar Agenda:** link do Google Agenda ou arquivo `.ics` (Apple Calendar e outros).
 
----
+### Aniversários e Presentes
+- Cadastro com nome, data e ideias de presente, com alerta automático no mês e link direto para as ideias.
 
-### 🛠️ Tecnologias e Ferramentas
+### Hábitos, Saúde e Espiritualidade
+- Habit tracker mensal com porcentagem, registro de sono e humor, consultas e Meal Prep semanal.
+- Checklist de leitura bíblica, oração diária e mural de pedidos com "Oração respondida".
 
-![Python](https://img.shields.io/badge/-Python-black?style=flat-square&logo=python)
-![Azure](https://img.shields.io/badge/-Azure-black?style=flat-square&logo=microsoftazure)
-![AWS](https://img.shields.io/badge/-AWS-black?style=flat-square&logo=amazonaws)
-![Linux](https://img.shields.io/badge/-Linux-black?style=flat-square&logo=linux)
-![MySQL](https://img.shields.io/badge/-MySQL-black?style=flat-square&logo=mysql)
-![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-black?style=flat-square&logo=postgresql)
-![PowerBI](https://img.shields.io/badge/-Power%20BI-black?style=flat-square&logo=powerbi)
-![Nginx](https://img.shields.io/badge/-Nginx-black?style=flat-square&logo=nginx)
+### Listas & Cultura e Caderno Livre
+- Filmes e Séries (status e nota), Livros Lidos, Ideias de Presentes e **Brain Dump** (ideia vira tarefa agendada).
+- Páginas e fichas de projeto duplicáveis, com fundo Branco, Pautado, Pontilhado ou Quadriculado.
+- **Stickers:** gaveta com 22 stickers em SVG para colar nos dias da Visão Semanal e Mensal e nas páginas do caderno.
 
----
+## 🧱 Stack
 
-### 📊 GitHub Stats
+| Tecnologia | Uso |
+|---|---|
+| Next.js 14 (App Router), React 18, TypeScript | Framework e interface |
+| Tailwind CSS 3, Lucide React | Estilos, tema e ícones |
+| Supabase (Auth + Postgres) | Login e sincronização |
+| localStorage | Funcionamento offline e sem conta |
 
-![Mellissa's GitHub stats](https://github-readme-stats.vercel.app/api?username=mrsprude&show_icons=true&theme=radical)
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=mrsprude&layout=compact&theme=radical)
+## 🚀 Como rodar
 
----
+Requisitos: **Node.js 18.17+**.
 
-### 📫 Como me encontrar
+```bash
+git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+cd SEU-REPOSITORIO
+npm install
+cp .env.local.example .env.local   # preencha com os valores do seu Supabase
+npm run dev
+```
 
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-blue?style=flat-square&logo=linkedin)](https://linkedin.com/in/mellissasantos-br/)
-[![Email](https://img.shields.io/badge/-Email-red?style=flat-square&logo=gmail)](mailto:mrsantosdevops@gmail.com)
+Abra http://localhost:3000. Sem as variáveis de ambiente, o planner roda normalmente, só sem o botão de login.
+
+## 🔐 Configurar o Supabase
+
+1. Crie um projeto em [supabase.com](https://supabase.com).
+2. No **SQL Editor**, rode o conteúdo de `supabase/schema.sql` (cria a tabela `planner_data` com regras de acesso por usuário).
+3. Em **Authentication → URL Configuration**, defina o **Site URL** (endereço do site) e adicione em **Redirect URLs** o endereço com `/**` e `http://localhost:3000/**`.
+4. (Opcional) Ative **Google** e **Azure (Microsoft)** em **Authentication → Providers**, usando o Client ID e o Secret criados no Google Cloud e no Microsoft Entra, com a callback `https://SEU-PROJETO.supabase.co/auth/v1/callback`.
+5. Copie a **Project URL** e a **Publishable key** (Settings → API Keys) para as variáveis:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://SEU-PROJETO.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+> A URL e a publishable key são públicas por natureza. **Nunca** coloque a *secret key* nem Client Secrets no código ou no GitHub. O arquivo `.env.local` está no `.gitignore`.
+
+## ☁️ Deploy na Vercel
+
+1. Envie o projeto para o GitHub e importe na Vercel (**Add New → Project**).
+2. Em **Settings → Environment Variables**, cadastre as duas variáveis acima (tipo *Config*, pois têm o prefixo `NEXT_PUBLIC_`).
+3. Faça o deploy. Cada `git push` na `main` publica uma nova versão. Se alterar variáveis depois, faça um novo deploy.
+
+## 🗂️ Estrutura
+
+```
+app/            # Rotas: /, /planejamento, /habitos, /espiritualidade,
+                #   /aniversarios, /listas, /caderno
+components/     # Dashboard, Planner, Cal, Habits, Health, Spirit, Birthdays,
+                #   BirthdayAlert, Culture, Notebook, Account, Shell
+lib/store.tsx   # Estado global, localStorage, sincronização e auth
+lib/supabase.ts # Cliente do Supabase
+lib/migrate.ts  # Conversão de backups de versões anteriores
+lib/sync.ts     # Google Agenda e arquivo .ics
+lib/sticker.tsx # Catálogo e colagem de stickers
+supabase/       # schema.sql
+```
+
+## ⚠️ Limitações conhecidas
+
+- Tarefas, eventos e consultas podem ser excluídos, mas ainda não editados; não há recorrência.
+- Feriados automáticos são só os nacionais fixos.
+- O arrastar de stickers não funciona em telas de toque (use o clique com o botão 📌).
+- O login com Apple ainda não está disponível. Contas iCloud entram pelo link mágico.
+- A sincronização grava o planner inteiro; edições simultâneas em dois aparelhos podem sobrescrever uma à outra (vale a última).
+
+## 🛣️ Próximos passos
+
+- Lembretes por e-mail (consultas, aniversários e prazos).
+- PWA e notificações push no celular.
+- Edição de tarefas, recorrência e painel de estatísticas.
+
+## 📄 Licença
+
+Defina a licença do seu projeto (por exemplo, MIT).
